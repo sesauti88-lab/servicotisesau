@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="h-full bg-slate-50">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sistema de Chamados de TI - SESAU Marituba</title>
     
     <!-- Tailwind CSS CDN -->
@@ -39,6 +39,8 @@
         .badge-aberto { background-color: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
         .badge-andamento { background-color: #fef3c7; color: #d97706; border: 1px solid #fcd34d; }
         .badge-concluido { background-color: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 
     <!-- SDKs do Firebase -->
@@ -64,64 +66,64 @@
         window.authFunctions = { signInWithEmailAndPassword, signOut, onAuthStateChanged };
     </script>
 </head>
-<body class="h-full flex flex-col font-sans text-slate-800 antialiased">
+<body class="min-h-dvh flex flex-col font-sans text-slate-800 antialiased bg-slate-50">
 
     <!-- Cabeçalho Institucional -->
     <header class="bg-gradient-to-r from-marituba-900 via-marituba-800 to-sesau-700 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div class="flex items-center space-x-3.5">
-                <div class="bg-white/15 backdrop-blur-md p-1.5 rounded-xl border border-white/20 shadow-inner flex items-center justify-center">
-                    <img src="LOGO-MARITUBA.png" alt="Brasão de Marituba" class="h-10 w-auto object-contain">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-2.5 sm:gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="bg-white/15 backdrop-blur-md p-1.5 rounded-xl border border-white/20 shadow-inner flex items-center justify-center shrink-0">
+                    <img src="LOGO-MARITUBA.png" alt="Brasão de Marituba" class="h-8 sm:h-10 w-auto object-contain">
                 </div>
-                <div>
-                    <h1 class="text-lg font-bold tracking-tight leading-tight"> Departamento de TI - SESAU Marituba</h1>
-                    <p class="text-xs text-blue-100/80 font-medium">Suporte & Gestão de Tecnologia da Informação</p>
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-lg font-bold tracking-tight leading-tight truncate">Departamento de TI - SESAU Marituba</h1>
+                    <p class="text-[11px] sm:text-xs text-blue-100/80 font-medium truncate">Suporte & Gestão de Tecnologia da Informação</p>
                 </div>
             </div>
-            <nav class="flex bg-marituba-900/60 backdrop-blur-md p-1 rounded-xl border border-white/10 w-full sm:w-auto">
-                <button id="tab-gestor-btn" onclick="switchTab('gestor')" class="flex-1 sm:flex-initial px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 bg-white text-marituba-900 shadow-sm">
+            <nav class="flex bg-marituba-900/60 backdrop-blur-md p-1 rounded-xl border border-white/10 w-full sm:w-auto shrink-0">
+                <button id="tab-gestor-btn" onclick="switchTab('gestor')" class="flex-1 sm:flex-initial px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 bg-white text-marituba-900 shadow-sm">
                     <i class="fa-solid fa-pen-to-square"></i><span>Abrir & Consultar</span>
                 </button>
-                <button id="tab-ti-btn" onclick="switchTab('ti')" class="flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-all duration-200 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-headset"></i><span>Área Administrativa</span>
-                    <span id="badge-count-abertos" class="ml-1 px-2 py-0.5 text-xs bg-red-500 text-white font-bold rounded-full hidden">0</span>
+                <button id="tab-ti-btn" onclick="switchTab('ti')" class="flex-1 sm:flex-initial px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2">
+                    <i class="fa-solid fa-headset"></i><span>Área Admin</span>
+                    <span id="badge-count-abertos" class="px-1.5 py-0.5 text-[10px] sm:text-xs bg-red-500 text-white font-bold rounded-full hidden">0</span>
                 </button>
             </nav>
         </div>
     </header>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-8">
 
         <!-- ================= MÓDULO GESTOR ================= -->
-        <section id="module-gestor" class="max-w-3xl mx-auto space-y-8 transition-opacity duration-300">
-            <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
-                <div class="bg-gradient-to-r from-marituba-50 to-emerald-50 p-6 sm:p-8 border-b border-slate-100">
-                    <span class="px-3 py-1 bg-marituba-100 text-marituba-800 text-xs font-bold rounded-full uppercase tracking-wider mb-2 inline-block">Atendimento ao Gestor</span>
-                    <h2 class="text-2xl font-bold text-slate-800">Nova Solicitação de Suporte de TI</h2>
-                    <p class="text-sm text-slate-600 mt-1">Preencha os dados abaixo para registrar seu problema ou pedido técnico. Nossa equipe entrará em contato via WhatsApp e você receberá um protocolo por e-mail.</p>
+        <section id="module-gestor" class="max-w-3xl mx-auto space-y-5 sm:space-y-8 transition-opacity duration-300">
+            <div class="bg-white rounded-2xl shadow-lg sm:shadow-xl border border-slate-200/80 overflow-hidden">
+                <div class="bg-gradient-to-r from-marituba-50 to-emerald-50 p-4 sm:p-8 border-b border-slate-100">
+                    <span class="px-2.5 py-1 bg-marituba-100 text-marituba-800 text-[11px] font-bold rounded-full uppercase tracking-wider mb-2 inline-block">Atendimento ao Gestor</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">Nova Solicitação de Suporte de TI</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-1">Preencha os dados abaixo para registrar seu problema ou pedido técnico. Nossa equipe entrará em contato via WhatsApp e você receberá um protocolo por e-mail.</p>
                 </div>
 
-                <form id="form-chamado" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <form id="form-chamado" onsubmit="handleFormSubmit(event)" class="p-4 sm:p-8 space-y-4 sm:space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Nome do Solicitante / Gestor <span class="text-red-500">*</span></label>
-                            <input type="text" id="solicitante" required placeholder="Ex: Maria Silva" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-marituba-500 text-sm">
+                            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Nome do Solicitante / Gestor <span class="text-red-500">*</span></label>
+                            <input type="text" id="solicitante" required placeholder="Ex: Maria Silva" class="block w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-marituba-500 focus:border-marituba-500 text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">WhatsApp / Telefone <span class="text-red-500">*</span></label>
-                            <input type="tel" id="telefone" required placeholder="(91) 98765-4321" oninput="maskPhone(this)" maxlength="15" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-marituba-500 text-sm">
+                            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">WhatsApp / Telefone <span class="text-red-500">*</span></label>
+                            <input type="tel" id="telefone" inputmode="numeric" required placeholder="(91) 98765-4321" oninput="maskPhone(this)" maxlength="15" class="block w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-marituba-500 focus:border-marituba-500 text-sm">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">E-mail <span class="text-red-500">*</span></label>
-                            <input type="email" id="email" required placeholder="gestor@marituba.pa.gov.br" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-marituba-500 text-sm">
+                            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">E-mail <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" inputmode="email" required placeholder="gestor@marituba.pa.gov.br" class="block w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-marituba-500 focus:border-marituba-500 text-sm">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Unidade / Departamento <span class="text-red-500">*</span></label>
-                            <input type="text" id="unidade" required placeholder="Ex: UBS Betânia" class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-marituba-500 text-sm">
+                            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Unidade / Departamento <span class="text-red-500">*</span></label>
+                            <input type="text" id="unidade" required placeholder="Ex: UBS Betânia" class="block w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-marituba-500 focus:border-marituba-500 text-sm">
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Categoria da Solicitação <span class="text-red-500">*</span></label>
-                            <select id="categoria" required class="block w-full px-3 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-marituba-500 text-sm bg-white">
+                            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Categoria da Solicitação <span class="text-red-500">*</span></label>
+                            <select id="categoria" required class="block w-full px-3.5 py-2.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-marituba-500 focus:border-marituba-500 text-sm bg-white">
                                 <option value="" disabled selected>Selecione a categoria...</option>
                                 <option value="Computador / Periféricos">Computador / Periféricos</option>
                                 <option value="Internet / Rede">Internet / Rede</option>
@@ -132,12 +134,12 @@
                             </select>
                         </div>
                         <div class="md:col-span-2">
-                            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Descrição Detalhada <span class="text-red-500">*</span></label>
-                            <textarea id="descricao" rows="4"  placeholder="Descreva o problema com o máximo de detalhes possível (ex: Impressora da recepção não está ligando, ou internet da sala de triagem caindo constantes vezes)..." required class="block w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-marituba-500 text-sm"></textarea>
+                            <label class="block text-xs sm:text-sm font-semibold text-slate-700 mb-1">Descrição Detalhada <span class="text-red-500">*</span></label>
+                            <textarea id="descricao" rows="4" placeholder="Descreva o problema com o máximo de detalhes possível (ex: Impressora da recepção não está ligando, ou internet da sala de triagem caindo constantes vezes)..." required class="block w-full p-3.5 border border-slate-300 rounded-xl focus:ring-2 focus:ring-marituba-500 focus:border-marituba-500 text-sm"></textarea>
                         </div>
                     </div>
-                    <div class="pt-2 flex justify-end">
-                        <button type="submit" id="btn-submit-chamado" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-marituba-600 to-sesau-600 hover:from-marituba-700 text-white font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                    <div class="pt-1 flex justify-end">
+                        <button type="submit" id="btn-submit-chamado" class="w-full sm:w-auto px-7 py-3 bg-gradient-to-r from-marituba-600 to-sesau-600 hover:from-marituba-700 text-white font-bold rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-paper-plane"></i><span>Enviar Chamado para TI</span>
                         </button>
                     </div>
@@ -145,79 +147,112 @@
             </div>
 
             <!-- Consulta Pública por Protocolo -->
-            <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 sm:p-8">
+            <div class="bg-white rounded-2xl shadow-lg sm:shadow-xl border border-slate-200/80 p-4 sm:p-8">
                 <div class="flex items-center gap-3 mb-3">
-                    <div class="w-10 h-10 rounded-xl bg-marituba-50 text-marituba-700 flex items-center justify-center border border-marituba-100 font-bold text-lg"><i class="fa-solid fa-magnifying-glass"></i></div>
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-800">Consultar Chamado por Protocolo</h3>
+                    <div class="w-10 h-10 rounded-xl bg-marituba-50 text-marituba-700 flex items-center justify-center border border-marituba-100 font-bold text-base shrink-0"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <div class="min-w-0">
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-800">Consultar Chamado por Protocolo</h3>
                         <p class="text-xs text-slate-500">Acompanhe o status e histórico de evoluções sem precisar de login.</p>
                     </div>
                 </div>
-                <div class="flex flex-col sm:flex-row gap-3 mt-4">
-                    <input type="text" id="input-consulta-protocolo" placeholder="Digite o protocolo (Ex: #SESAU-2026-001)" class="flex-1 px-4 py-3 border border-slate-300 rounded-xl text-sm uppercase focus:ring-2 focus:ring-marituba-500 font-semibold text-slate-800">
-                    <button onclick="consultarProtocoloPublico()" class="px-6 py-3 bg-marituba-800 hover:bg-marituba-900 text-white font-bold rounded-xl text-sm shadow transition-colors flex items-center justify-center gap-2">
+                <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
+                    <input type="text" id="input-consulta-protocolo" placeholder="Ex: #SESAU-2026-001" class="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl text-sm uppercase focus:ring-2 focus:ring-marituba-500 font-semibold text-slate-800">
+                    <button onclick="consultarProtocoloPublico()" class="px-5 py-2.5 bg-marituba-800 hover:bg-marituba-900 text-white font-bold rounded-xl text-sm shadow transition-colors flex items-center justify-center gap-2 shrink-0">
                         <i class="fa-solid fa-search"></i><span>Consultar</span>
                     </button>
                 </div>
-                <div id="resultado-consulta-publica" class="hidden mt-6 p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-4"></div>
+                <div id="resultado-consulta-publica" class="hidden mt-5 p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3"></div>
             </div>
         </section>
 
         <!-- ================= MÓDULO ÁREA ADMINISTRATIVA ================= -->
-        <section id="module-ti" class="hidden space-y-6 transition-opacity duration-300">
+        <section id="module-ti" class="hidden space-y-4 sm:space-y-6 transition-opacity duration-300">
             <!-- Barra do Usuário -->
-            <div class="bg-gradient-to-r from-marituba-900 to-slate-900 text-white px-5 py-3 rounded-xl shadow-md flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30 font-bold"><i class="fa-solid fa-user-shield"></i></div>
-                    <div><p class="text-xs text-slate-300">Técnico Conectado:</p><p id="auth-user-email" class="text-sm font-bold text-white">carregando...</p></div>
+            <div class="bg-gradient-to-r from-marituba-900 to-slate-900 text-white px-4 py-3 rounded-xl shadow-md flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30 font-bold shrink-0 text-xs"><i class="fa-solid fa-user-shield"></i></div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] text-slate-300 leading-none">Técnico Conectado</p>
+                        <p id="auth-user-email" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">carregando...</p>
+                    </div>
                 </div>
-                <button onclick="handleLogout()" class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg text-xs flex items-center gap-2 transition-colors">
-                    <i class="fa-solid fa-right-from-bracket"></i><span>Sair (Logout)</span>
+                <button onclick="handleLogout()" title="Sair (Logout)" class="w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg text-xs flex items-center justify-center gap-1.5 transition-colors shrink-0">
+                    <i class="fa-solid fa-right-from-bracket"></i><span class="hidden sm:inline">Sair</span>
                 </button>
             </div>
 
             <!-- Cards Resumo -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-white p-5 rounded-xl border shadow-sm flex justify-between"><div><p class="text-xs font-semibold text-slate-500 uppercase">Total</p><p id="stat-total" class="text-3xl font-extrabold text-slate-800">0</p></div><div class="w-12 h-12 bg-slate-100 text-slate-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-folder-open"></i></div></div>
-                <div class="bg-white p-5 rounded-xl border border-red-200 shadow-sm flex justify-between"><div><p class="text-xs font-semibold text-red-600 uppercase">Abertos</p><p id="stat-aberto" class="text-3xl font-extrabold text-red-600">0</p></div><div class="w-12 h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-circle-exclamation"></i></div></div>
-                <div class="bg-white p-5 rounded-xl border border-amber-200 shadow-sm flex justify-between"><div><p class="text-xs font-semibold text-amber-600 uppercase">Andamento</p><p id="stat-andamento" class="text-3xl font-extrabold text-amber-600">0</p></div><div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-spinner"></i></div></div>
-                <div class="bg-white p-5 rounded-xl border border-emerald-200 shadow-sm flex justify-between"><div><p class="text-xs font-semibold text-emerald-600 uppercase">Concluídos</p><p id="stat-concluido" class="text-3xl font-extrabold text-emerald-600">0</p></div><div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-xl"><i class="fa-solid fa-circle-check"></i></div></div>
+            <div id="stats-cards-grid" class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 items-stretch">
+                <div class="bg-white p-3.5 sm:p-5 rounded-xl border shadow-sm flex items-center justify-between gap-2 min-h-[84px] sm:min-h-[96px]">
+                    <div><p class="text-[11px] font-semibold text-slate-500 uppercase">Total</p><p id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-slate-800 mt-0.5 leading-none">0</p></div>
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-slate-100 text-slate-600 rounded-xl flex items-center justify-center text-base sm:text-xl shrink-0"><i class="fa-solid fa-folder-open"></i></div>
+                </div>
+                <div class="bg-white p-3.5 sm:p-5 rounded-xl border border-red-200 shadow-sm flex items-center justify-between gap-2 min-h-[84px] sm:min-h-[96px]">
+                    <div><p class="text-[11px] font-semibold text-red-600 uppercase">Abertos</p><p id="stat-aberto" class="text-2xl sm:text-3xl font-extrabold text-red-600 mt-0.5 leading-none">0</p></div>
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-red-50 text-red-600 rounded-xl flex items-center justify-center text-base sm:text-xl shrink-0"><i class="fa-solid fa-circle-exclamation"></i></div>
+                </div>
+                <div class="bg-white p-3.5 sm:p-5 rounded-xl border border-amber-200 shadow-sm flex items-center justify-between gap-2 min-h-[84px] sm:min-h-[96px]">
+                    <div><p class="text-[11px] font-semibold text-amber-600 uppercase">Andamento</p><p id="stat-andamento" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-0.5 leading-none">0</p></div>
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-base sm:text-xl shrink-0"><i class="fa-solid fa-spinner"></i></div>
+                </div>
+                <div class="bg-white p-3.5 sm:p-5 rounded-xl border border-emerald-200 shadow-sm flex items-center justify-between gap-2 min-h-[84px] sm:min-h-[96px]">
+                    <div><p class="text-[11px] font-semibold text-emerald-600 uppercase">Concluídos</p><p id="stat-concluido" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-0.5 leading-none">0</p></div>
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-base sm:text-xl shrink-0"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+                <!-- Card Sempre Visível: Eventos / Logística Ativos -->
+                <button type="button" id="card-stat-eventos" onclick="toggleFiltroEventos()" title="Clique para filtrar chamados de Apoio a Eventos / Logística" class="text-left bg-gradient-to-br from-indigo-50 to-blue-50 p-3.5 sm:p-5 rounded-xl border-2 border-indigo-300 shadow-sm hover:border-indigo-500 transition-all flex items-center justify-between gap-2 cursor-pointer min-h-[84px] sm:min-h-[96px]">
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-extrabold text-indigo-700 uppercase flex items-center gap-1.5">
+                            <span id="dot-eventos-ativos" class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>
+                            <span class="truncate">Eventos</span>
+                        </p>
+                        <p id="stat-eventos-ativos" class="text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-0.5 leading-none">0</p>
+                    </div>
+                    <div id="icon-card-eventos" class="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center text-base sm:text-xl shrink-0 shadow-xs">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                </button>
             </div>
 
             <!-- Filtros, Busca e Ações -->
-            <div class="bg-white p-4 rounded-xl border shadow-sm space-y-3">
-                <div class="flex flex-col lg:flex-row justify-between gap-4">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-bold text-slate-500 uppercase mr-1">Status:</span>
-                        <button onclick="setFilterStatus('todos')" id="filter-status-todos" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-marituba-600 text-white">Todos</button>
-                        <button onclick="setFilterStatus('Aberto')" id="filter-status-Aberto" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">Abertos</button>
-                        <button onclick="setFilterStatus('Em Andamento')" id="filter-status-Em Andamento" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">Em Andamento</button>
-                        <button onclick="setFilterStatus('Concluído')" id="filter-status-Concluído" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">Concluídos</button>
+            <div class="bg-white p-3.5 sm:p-4 rounded-xl border shadow-sm space-y-3">
+                <div class="flex flex-col lg:flex-row justify-between gap-3">
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+                        <button onclick="setFilterStatus('todos')" id="filter-status-todos" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-marituba-600 text-white shrink-0">Todos</button>
+                        <button onclick="setFilterStatus('Aberto')" id="filter-status-Aberto" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Abertos</button>
+                        <button onclick="setFilterStatus('Em Andamento')" id="filter-status-Em Andamento" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Andamento</button>
+                        <button onclick="setFilterStatus('Concluído')" id="filter-status-Concluído" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Concluídos</button>
+                        <button onclick="toggleFiltroEventos()" id="filter-pill-eventos" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 shrink-0 flex items-center gap-1">
+                            <i class="fa-solid fa-calendar-check"></i><span>Eventos</span>
+                        </button>
                     </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-bold text-slate-500 uppercase mr-1 flex items-center gap-1"><i class="fa-regular fa-calendar-days text-marituba-600"></i><span>Período:</span></span>
-                        <input type="date" id="filter-data-inicio" onchange="renderChamados()" class="px-2.5 py-1.5 border rounded-lg text-xs font-medium">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1"><i class="fa-regular fa-calendar-days text-marituba-600"></i><span>Período:</span></span>
+                        <input type="date" id="filter-data-inicio" onchange="renderChamados()" class="flex-1 sm:flex-initial px-2 py-1.5 border rounded-lg text-xs font-medium">
                         <span class="text-xs text-slate-400">até</span>
-                        <input type="date" id="filter-data-fim" onchange="renderChamados()" class="px-2.5 py-1.5 border rounded-lg text-xs font-medium">
+                        <input type="date" id="filter-data-fim" onchange="renderChamados()" class="flex-1 sm:flex-initial px-2 py-1.5 border rounded-lg text-xs font-medium">
                         <button onclick="clearDateFilter()" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg">Limpar</button>
                     </div>
                 </div>
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-100">
-                    <input type="text" id="input-search" oninput="renderChamados()" placeholder="Buscar por ID, nome, categoria ou técnico..." class="w-full sm:w-80 px-3 py-1.5 border rounded-lg text-sm">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2.5 border-t border-slate-100">
+                    <input type="text" id="input-search" oninput="renderChamados()" placeholder="Buscar por ID, nome, unidade ou técnico..." class="w-full sm:w-80 px-3 py-2 border rounded-lg text-xs sm:text-sm">
                     
-                    <div class="flex items-center gap-2">
-                        <button onclick="openModalTecnicos()" class="px-3 py-1.5 border bg-white hover:bg-slate-50 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-users-gear text-marituba-600"></i> Gerenciar Técnicos
+                    <div class="flex items-center justify-end gap-2">
+                        <button onclick="openModalTecnicos()" title="Gerenciar Técnicos" class="flex-1 sm:flex-initial px-3 py-2 border bg-white hover:bg-slate-50 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-users-gear text-marituba-600"></i><span>Técnicos</span>
                         </button>
-                        <button onclick="exportToCSV()" class="px-3 py-1.5 border bg-white hover:bg-slate-50 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-file-csv text-emerald-600"></i> Exportar CSV
+                        <button onclick="exportToCSV()" title="Exportar CSV" class="flex-1 sm:flex-initial px-3 py-2 border bg-white hover:bg-slate-50 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-csv text-emerald-600"></i><span>CSV</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Tabela de Chamados COM SCROLL -->
-            <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <!-- Lista Mobile (Cards < md) -->
+            <div id="cards-chamados-mobile" class="grid grid-cols-1 gap-3 md:hidden"></div>
+
+            <!-- Tabela Desktop (md+) -->
+            <div class="hidden md:block bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
                 <div class="overflow-x-auto overflow-y-auto max-h-[600px] relative">
                     <table class="w-full text-left border-collapse">
                         <thead class="sticky top-0 z-10 bg-slate-50 shadow-sm">
@@ -233,46 +268,47 @@
                         <tbody id="table-body-chamados" class="divide-y divide-slate-200 text-sm"></tbody>
                     </table>
                 </div>
-                <div id="empty-state" class="hidden p-12 text-center text-slate-500 font-semibold">Nenhum chamado encontrado para os filtros.</div>
             </div>
+
+            <div id="empty-state" class="hidden bg-white rounded-xl border p-10 text-center text-slate-500 text-sm font-semibold">Nenhum chamado encontrado para os filtros.</div>
         </section>
     </main>
 
     <!-- Modal Gerenciar Técnicos -->
-    <div id="modal-tecnicos" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full flex flex-col border border-slate-100 overflow-hidden">
-            <div class="bg-slate-50 px-6 py-4 border-b flex justify-between items-center shrink-0">
-                <h3 class="text-lg font-bold text-marituba-800 flex items-center gap-2"><i class="fa-solid fa-users-gear"></i> Gerenciar Técnicos da TI</h3>
-                <button onclick="closeModalTecnicos()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div id="modal-tecnicos" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90dvh] flex flex-col border border-slate-100 overflow-hidden">
+            <div class="bg-slate-50 px-4 sm:px-6 py-3.5 border-b flex justify-between items-center shrink-0">
+                <h3 class="text-base sm:text-lg font-bold text-marituba-800 flex items-center gap-2"><i class="fa-solid fa-users-gear"></i><span>Técnicos da TI</span></h3>
+                <button onclick="closeModalTecnicos()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <div class="p-6 space-y-4">
+            <div class="p-4 sm:p-6 space-y-4 overflow-y-auto flex-1">
                 <form onsubmit="adicionarTecnico(event)" class="flex gap-2">
-                    <input type="text" id="novo-tecnico-nome" required placeholder="Nome completo do técnico (Ex: Carlos Silva)" class="flex-1 px-3 py-2 border rounded-lg text-sm">
-                    <button type="submit" class="px-4 py-2 bg-marituba-700 hover:bg-marituba-800 text-white font-bold rounded-lg text-xs shadow"><i class="fa-solid fa-user-plus mr-1"></i> Adicionar</button>
+                    <input type="text" id="novo-tecnico-nome" required placeholder="Nome completo do técnico" class="flex-1 px-3 py-2 border rounded-lg text-sm">
+                    <button type="submit" title="Adicionar técnico" class="px-3.5 py-2 bg-marituba-700 hover:bg-marituba-800 text-white font-bold rounded-lg text-xs shadow flex items-center gap-1.5 shrink-0"><i class="fa-solid fa-user-plus"></i><span>Adicionar</span></button>
                 </form>
                 <div>
                     <p class="text-xs font-bold uppercase text-slate-500 mb-2">Técnicos Cadastrados:</p>
-                    <div id="lista-tecnicos-badges" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-3 bg-slate-50 rounded-xl border"></div>
+                    <div id="lista-tecnicos-badges" class="flex flex-col gap-2 max-h-48 overflow-y-auto p-2.5 bg-slate-50 rounded-xl border"></div>
                 </div>
             </div>
-            <div class="bg-slate-50 px-6 py-3 border-t text-right shrink-0">
-                <button onclick="closeModalTecnicos()" class="px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-xs">Fechar</button>
+            <div class="bg-slate-50 px-4 sm:px-6 py-3 border-t text-right shrink-0">
+                <button onclick="closeModalTecnicos()" class="w-full sm:w-auto px-5 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-xs">Fechar</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Login -->
-    <div id="modal-login" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div id="modal-login" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 hidden">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full border border-slate-100 overflow-hidden">
-            <div class="bg-gradient-to-r from-marituba-900 to-sesau-700 p-6 text-white text-center">
-                <h3 class="text-xl font-bold">Acesso Restrito - TI</h3>
+            <div class="bg-gradient-to-r from-marituba-900 to-sesau-700 p-5 sm:p-6 text-white text-center">
+                <h3 class="text-lg sm:text-xl font-bold">Acesso Restrito - TI</h3>
                 <p class="text-xs text-blue-100/80 mt-1">Identifique-se com e-mail corporativo.</p>
             </div>
-            <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+            <form id="form-login" onsubmit="handleLogin(event)" class="p-4 sm:p-6 space-y-3.5">
                 <div id="login-error-msg" class="hidden p-3 bg-red-50 text-red-600 rounded-lg text-xs font-semibold">Credenciais inválidas.</div>
-                <div><input type="email" id="login-email" required placeholder="Email" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
-                <div><input type="password" id="login-password" required placeholder="Senha" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
-                <div class="flex gap-3">
+                <div><input type="email" id="login-email" required placeholder="E-mail" class="w-full px-3.5 py-2.5 border rounded-xl text-sm"></div>
+                <div><input type="password" id="login-password" required placeholder="Senha" class="w-full px-3.5 py-2.5 border rounded-xl text-sm"></div>
+                <div class="flex gap-2.5 pt-1">
                     <button type="button" onclick="cancelLogin()" class="w-1/2 py-2.5 bg-slate-100 font-semibold rounded-xl text-xs">Cancelar</button>
                     <button type="submit" id="btn-submit-login" class="w-1/2 py-2.5 bg-marituba-800 text-white font-bold rounded-xl text-xs">Entrar</button>
                 </div>
@@ -281,81 +317,99 @@
     </div>
 
     <!-- Modal Evolução -->
-    <div id="modal-detalhes" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92vh] flex flex-col border border-slate-100">
-            <div class="bg-slate-50 px-6 py-4 border-b flex justify-between items-center shrink-0">
-                <div class="flex items-center gap-2"><span id="modal-id" class="text-lg font-bold text-marituba-800"></span><span id="modal-status-badge" class="px-2 py-0.5 text-xs font-semibold rounded-full"></span></div>
-                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
+    <div id="modal-detalhes" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-2.5 sm:p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-3xl w-full max-h-[92dvh] flex flex-col border border-slate-100 overflow-hidden">
+            <div class="bg-slate-50 px-4 sm:px-6 py-3.5 border-b flex justify-between items-center gap-2 shrink-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="modal-id" class="text-base sm:text-lg font-bold text-marituba-800 truncate"></span>
+                    <span id="modal-status-badge" class="px-2 py-0.5 text-[11px] font-semibold rounded-full shrink-0"></span>
+                </div>
+                <button onclick="closeModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-200/60 flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             
-            <div class="p-6 overflow-y-auto space-y-6 flex-1">
-                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border">
-                    <div><p class="text-xs text-slate-500 uppercase font-bold">Solicitante</p><p id="modal-solicitante" class="text-sm font-semibold">-</p></div>
-                    <div><p class="text-xs text-slate-500 uppercase font-bold">Telefone</p><p id="modal-telefone" class="text-sm font-semibold">-</p></div>
-                    <div><p class="text-xs text-slate-500 uppercase font-bold">Unidade</p><p id="modal-unidade" class="text-sm font-semibold">-</p></div>
-                    <div><p class="text-xs text-slate-500 uppercase font-bold">E-mail</p><p id="modal-email" class="text-sm font-semibold truncate">-</p></div>
-                    <div><p class="text-xs text-slate-500 uppercase font-bold">Data/Hora</p><p id="modal-data" class="text-sm font-semibold">-</p></div>
-                    <div><p class="text-xs text-slate-500 uppercase font-bold">Técnico Atual</p><p id="modal-tecnico-atual" class="text-sm font-semibold text-marituba-700">-</p></div>
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-6 flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-xl border">
+                    <div><p class="text-[11px] text-slate-500 uppercase font-bold">Solicitante</p><p id="modal-solicitante" class="text-xs sm:text-sm font-semibold">-</p></div>
+                    <div><p class="text-[11px] text-slate-500 uppercase font-bold">Telefone</p><p id="modal-telefone" class="text-xs sm:text-sm font-semibold">-</p></div>
+                    <div><p class="text-[11px] text-slate-500 uppercase font-bold">Unidade</p><p id="modal-unidade" class="text-xs sm:text-sm font-semibold">-</p></div>
+                    <div><p class="text-[11px] text-slate-500 uppercase font-bold">E-mail</p><p id="modal-email" class="text-xs sm:text-sm font-semibold truncate">-</p></div>
+                    <div><p class="text-[11px] text-slate-500 uppercase font-bold">Data/Hora</p><p id="modal-data" class="text-xs sm:text-sm font-semibold">-</p></div>
+                    <div><p class="text-[11px] text-slate-500 uppercase font-bold">Técnico Atual</p><p id="modal-tecnico-atual" class="text-xs sm:text-sm font-semibold text-marituba-700">-</p></div>
                 </div>
-                <div><p class="text-xs text-slate-500 font-bold uppercase mb-1">Descrição do Gestor</p><div id="modal-descricao" class="bg-slate-50 p-3 rounded-xl border text-sm whitespace-pre-line">-</div></div>
+
+                <div>
+                    <p class="text-[11px] text-slate-500 font-bold uppercase mb-1">Descrição do Gestor</p>
+                    <div id="modal-descricao" class="bg-slate-50 p-3 rounded-xl border text-xs sm:text-sm whitespace-pre-line">-</div>
+                </div>
                 
                 <!-- Atribuição de Técnico -->
-                <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="bg-blue-50/50 p-3.5 rounded-xl border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <span class="text-xs font-bold text-blue-900 uppercase"><i class="fa-solid fa-user-gear mr-1"></i> Atribuir Técnico:</span>
                     <div class="flex gap-2 w-full sm:w-auto">
-                        <select id="select-atribuir-tecnico" class="px-3 py-1.5 text-xs border rounded-lg bg-white flex-1 min-w-[180px]">
+                        <select id="select-atribuir-tecnico" class="px-3 py-2 text-xs border rounded-lg bg-white flex-1 sm:min-w-[180px]">
                             <option value="Não atribuído">Selecione o técnico...</option>
                         </select>
-                        <button onclick="salvarTecnicoResponsavel()" class="px-4 py-1.5 bg-marituba-700 hover:bg-marituba-800 text-white font-bold rounded-lg text-xs">Atribuir</button>
+                        <button onclick="salvarTecnicoResponsavel()" class="px-4 py-2 bg-marituba-700 hover:bg-marituba-800 text-white font-bold rounded-lg text-xs shrink-0">Atribuir</button>
                     </div>
                 </div>
 
                 <hr class="border-slate-200">
+
                 <div>
-                    <h4 class="text-sm font-bold text-slate-800 uppercase flex items-center gap-2 mb-3"><i class="fa-solid fa-timeline text-marituba-600"></i> Histórico de Evolução</h4>
-                    <div id="timeline-notas-container" class="space-y-3 mb-6"></div>
-                    <form id="form-nova-nota" onsubmit="handleAddNota(event)" class="bg-emerald-50/50 p-4 rounded-xl border space-y-3">
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-800 uppercase flex items-center gap-2 mb-3"><i class="fa-solid fa-timeline text-marituba-600"></i> Histórico de Evolução</h4>
+                    <div id="timeline-notas-container" class="space-y-2.5 mb-4"></div>
+                    <form id="form-nova-nota" onsubmit="handleAddNota(event)" class="bg-emerald-50/50 p-3.5 rounded-xl border space-y-2.5">
                         <p class="text-xs font-bold uppercase">Nova Evolução</p>
-                        <div class="grid grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <select id="nota-tecnico" required class="w-full px-3 py-2 text-xs border rounded-lg bg-white">
                                 <option value="" disabled selected>Selecione o técnico...</option>
                             </select>
                             <select id="nota-status-change" class="w-full px-3 py-2 text-xs border rounded-lg bg-white">
-                                <option value="manter">Manter Status</option><option value="Aberto">Aberto</option><option value="Em Andamento">Em Andamento</option><option value="Concluído">Concluído</option>
+                                <option value="manter">Manter Status</option>
+                                <option value="Aberto">Aberto</option>
+                                <option value="Em Andamento">Em Andamento</option>
+                                <option value="Concluído">Concluído</option>
                             </select>
                         </div>
                         <textarea id="nota-texto" rows="3" required placeholder="Ação realizada..." class="w-full p-2.5 text-xs border rounded-lg bg-white"></textarea>
-                        <div class="text-right"><button type="submit" class="px-4 py-2 bg-marituba-700 text-white font-bold rounded-lg text-xs">Salvar Evolução</button></div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="w-full sm:w-auto px-4 py-2 bg-marituba-700 hover:bg-marituba-800 text-white font-bold rounded-lg text-xs">Salvar Evolução</button>
+                        </div>
                     </form>
                 </div>
             </div>
 
-            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-3 shrink-0">
-                <a id="modal-btn-whatsapp" href="#" target="_blank" class="w-full sm:w-auto px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow text-sm flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i><span>Falar no WhatsApp (Mensagem Inicial)</span>
+            <div class="bg-slate-50 px-4 sm:px-6 py-3.5 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-2.5 shrink-0">
+                <a id="modal-btn-whatsapp" href="#" target="_blank" class="w-full sm:w-auto px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i><span>WhatsApp (Mensagem Inicial)</span>
                 </a>
-                <button onclick="closeModal()" class="w-full sm:w-auto px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-sm">Fechar</button>
+                <button onclick="closeModal()" class="w-full sm:w-auto px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-xl text-xs sm:text-sm">Fechar</button>
             </div>
         </div>
     </div>
 
     <!-- Modal Confirmação -->
-    <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 text-center border border-slate-100">
-            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl"><i class="fa-solid fa-circle-check"></i></div>
-            <h3 class="text-xl font-bold text-slate-800 mb-1">Chamado Registrado!</h3>
-            <p class="text-sm text-slate-600 mb-4">Sua solicitação foi enviada para a TI da SESAU.</p>
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mb-6"><span class="text-xs text-slate-500 uppercase font-bold block mb-1">Protocolo</span><span id="confirm-protocolo" class="text-2xl font-black text-marituba-700"></span></div>
-            <p class="text-xs text-slate-500 mb-6">Guarde este protocolo. Um comprovante detalhado também foi enviado para o seu e-mail. A equipe de TI entrará em contato via WhatsApp para prosseguir com o atendimento.</p>
-            <button onclick="closeConfirmModal()" class="w-full py-3 bg-marituba-600 hover:bg-marituba-700 text-white font-bold rounded-xl shadow">Entendi</button>
+    <div id="modal-confirmacao" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 sm:p-6 text-center border border-slate-100">
+            <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-1">Chamado Registrado!</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mb-4">Sua solicitação foi enviada para a TI da SESAU.</p>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
+                <span class="text-[11px] text-slate-500 uppercase font-bold block mb-1">Protocolo</span>
+                <span id="confirm-protocolo" class="text-xl sm:text-2xl font-black text-marituba-700"></span>
+            </div>
+            <p class="text-xs text-slate-500 mb-5">Guarde este protocolo. Um comprovante detalhado também foi enviado para o seu e-mail. A equipe de TI entrará em contato via WhatsApp.</p>
+            <button onclick="closeConfirmModal()" class="w-full py-2.5 bg-marituba-600 hover:bg-marituba-700 text-white font-bold rounded-xl shadow text-sm">Entendi</button>
         </div>
     </div>
 
     <!-- LÓGICA E JS -->
     <script>
+        const CATEGORIA_EVENTOS = 'Apoio a Eventos / Logística';
         let chamados = [];
         let tecnicosList = [];
         let filterStatus = 'todos';
+        let filterCategoria = 'todos';
         let currentUser = null;
         let activeTab = 'gestor';
         let currentModalDocId = null;
@@ -386,7 +440,7 @@
             window.firestoreFunctions.onSnapshot(q, (snapshot) => {
                 chamados = [];
                 snapshot.forEach(docSnap => chamados.push({ docId: docSnap.id, ...docSnap.data() }));
-                renderChamados(); updateStats();
+                renderChamados(); updateStats(); updateEventosCard();
                 
                 if (currentModalDocId) {
                     const cAtualizado = chamados.find(x => x.docId === currentModalDocId);
@@ -396,6 +450,74 @@
                     }
                 }
             });
+        }
+
+        function updateEventosCard() {
+            const ativosEventos = chamados.filter(
+                c => c.categoria === CATEGORIA_EVENTOS && (c.status === 'Aberto' || c.status === 'Em Andamento')
+            ).length;
+
+            const cardEventos = document.getElementById('card-stat-eventos');
+            const countEl = document.getElementById('stat-eventos-ativos');
+            const dotEl = document.getElementById('dot-eventos-ativos');
+            const iconWrap = document.getElementById('icon-card-eventos');
+            const pillEventos = document.getElementById('filter-pill-eventos');
+
+            if (countEl) countEl.innerText = ativosEventos;
+
+            const filtroAtivo = filterCategoria === CATEGORIA_EVENTOS;
+            const temAtivos = ativosEventos > 0;
+
+            if (cardEventos) {
+                const baseLayout = "text-left p-3.5 sm:p-5 rounded-xl border-2 transition-all flex items-center justify-between gap-2 cursor-pointer min-h-[84px] sm:min-h-[96px]";
+                if (filtroAtivo) {
+                    cardEventos.className = `${baseLayout} bg-indigo-600 text-white border-indigo-700 shadow-md`;
+                } else if (temAtivos) {
+                    cardEventos.className = `${baseLayout} bg-gradient-to-br from-indigo-50 to-blue-50 border-indigo-400 shadow-sm hover:border-indigo-500`;
+                } else {
+                    cardEventos.className = `${baseLayout} bg-white border-indigo-200/90 shadow-sm hover:border-indigo-400`;
+                }
+            }
+
+            if (cardEventos) {
+                const titleEl = cardEventos.querySelector('p:first-child');
+                if (titleEl) {
+                    titleEl.className = filtroAtivo
+                        ? "text-[11px] font-extrabold text-indigo-100 uppercase flex items-center gap-1.5"
+                        : "text-[11px] font-extrabold text-indigo-700 uppercase flex items-center gap-1.5";
+                }
+                if (countEl) {
+                    countEl.className = filtroAtivo
+                        ? "text-2xl sm:text-3xl font-extrabold text-white mt-0.5 leading-none"
+                        : "text-2xl sm:text-3xl font-extrabold text-indigo-900 mt-0.5 leading-none";
+                }
+            }
+
+            if (dotEl) {
+                dotEl.className = filtroAtivo
+                    ? "w-2 h-2 rounded-full bg-white animate-pulse shrink-0"
+                    : temAtivos
+                        ? "w-2 h-2 rounded-full bg-indigo-600 animate-pulse shrink-0"
+                        : "w-2 h-2 rounded-full bg-indigo-300 shrink-0";
+            }
+
+            if (iconWrap) {
+                iconWrap.className = filtroAtivo
+                    ? "w-10 h-10 sm:w-12 sm:h-12 bg-white/20 text-white rounded-xl flex items-center justify-center text-base sm:text-xl shrink-0"
+                    : "w-10 h-10 sm:w-12 sm:h-12 bg-indigo-600 text-white rounded-xl flex items-center justify-center text-base sm:text-xl shrink-0 shadow-xs";
+            }
+
+            if (pillEventos) {
+                pillEventos.className = filtroAtivo
+                    ? "px-3 py-1.5 text-xs font-bold rounded-lg bg-indigo-600 text-white border border-indigo-700 shrink-0 flex items-center gap-1 shadow-sm"
+                    : "px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 shrink-0 flex items-center gap-1";
+            }
+        }
+
+        function toggleFiltroEventos() {
+            filterCategoria = filterCategoria === CATEGORIA_EVENTOS ? 'todos' : CATEGORIA_EVENTOS;
+            updateEventosCard();
+            renderChamados();
         }
 
         function openModalTecnicos() { document.getElementById('modal-tecnicos').classList.remove('hidden'); }
@@ -430,13 +552,13 @@
             const container = document.getElementById('lista-tecnicos-badges');
             container.innerHTML = '';
             if(tecnicosList.length === 0) {
-                container.innerHTML = `<span class="text-xs text-slate-400 italic">Nenhum técnico cadastrado ainda.</span>`;
+                container.innerHTML = `<span class="text-xs text-slate-400 italic p-1">Nenhum técnico cadastrado ainda.</span>`;
                 return;
             }
             tecnicosList.forEach(t => {
                 const badge = document.createElement('div');
-                badge.className = "px-3 py-1.5 bg-white hover:bg-slate-100 border rounded-lg text-xs font-semibold flex items-center justify-between gap-3 text-slate-700 shadow-sm w-full";
-                badge.innerHTML = `<span><i class="fa-solid fa-user text-marituba-600 mr-1.5"></i>${escapeHtml(t.nome)}</span> <button onclick="excluirTecnico('${t.docId}')" class="text-red-500 hover:text-red-700 ml-2" title="Excluir"><i class="fa-solid fa-xmark"></i></button>`;
+                badge.className = "px-3 py-2 bg-white hover:bg-slate-100 border rounded-lg text-xs font-semibold flex items-center justify-between gap-3 text-slate-700 shadow-sm w-full";
+                badge.innerHTML = `<span class="truncate"><i class="fa-solid fa-user text-marituba-600 mr-1.5"></i>${escapeHtml(t.nome)}</span> <button onclick="excluirTecnico('${t.docId}')" class="w-7 h-7 rounded-md text-red-500 hover:text-red-700 hover:bg-red-50 flex items-center justify-center shrink-0" title="Excluir"><i class="fa-solid fa-xmark"></i></button>`;
                 container.appendChild(badge);
             });
         }
@@ -466,13 +588,13 @@
                 document.getElementById('module-gestor').classList.remove('hidden');
                 document.getElementById('module-ti').classList.add('hidden');
                 document.getElementById('modal-login').classList.add('hidden');
-                btnGestor.className = "flex-1 sm:flex-initial px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 bg-white text-marituba-900 shadow-sm";
-                btnTi.className = "flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-all duration-200 flex items-center justify-center gap-2";
+                btnGestor.className = "flex-1 sm:flex-initial px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 bg-white text-marituba-900 shadow-sm";
+                btnTi.className = "flex-1 sm:flex-initial px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2";
             } else {
                 document.getElementById('module-gestor').classList.add('hidden');
-                btnTi.className = "flex-1 sm:flex-initial px-4 py-2 text-sm font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-2 bg-white text-marituba-900 shadow-sm";
-                btnGestor.className = "flex-1 sm:flex-initial px-4 py-2 text-sm font-medium rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-all duration-200 flex items-center justify-center gap-2";
-                if (currentUser) { document.getElementById('module-ti').classList.remove('hidden'); renderChamados(); } 
+                btnTi.className = "flex-1 sm:flex-initial px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 sm:gap-2 bg-white text-marituba-900 shadow-sm";
+                btnGestor.className = "flex-1 sm:flex-initial px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-all duration-200 flex items-center justify-center gap-2";
+                if (currentUser) { document.getElementById('module-ti').classList.remove('hidden'); updateEventosCard(); renderChamados(); } 
                 else { document.getElementById('modal-login').classList.remove('hidden'); }
             }
         }
@@ -563,7 +685,7 @@
             container.classList.remove('hidden');
 
             if(!chamado) {
-                container.innerHTML = `<div class="text-center text-red-600 text-sm font-semibold py-4"><i class="fa-solid fa-circle-exclamation mr-1"></i> Nenhum chamado encontrado com o protocolo <strong>${val}</strong>. Verifique o número digitado.</div>`;
+                container.innerHTML = `<div class="text-center text-red-600 text-xs sm:text-sm font-semibold py-3"><i class="fa-solid fa-circle-exclamation mr-1"></i> Nenhum chamado encontrado com o protocolo <strong>${val}</strong>.</div>`;
                 return;
             }
 
@@ -574,24 +696,24 @@
             let notasHtml = '';
             if (chamado.notas && chamado.notas.length > 0) {
                 chamado.notas.slice().reverse().forEach(n => {
-                    notasHtml += `<div class="bg-white p-3 rounded-lg border text-xs space-y-1"><div class="flex justify-between font-bold text-slate-800"><span>${escapeHtml(n.tecnico)}</span><span class="text-slate-400 font-normal">${n.dataHora}</span></div><p class="text-slate-600">${escapeHtml(n.texto)}</p></div>`;
+                    notasHtml += `<div class="bg-white p-3 rounded-lg border text-xs space-y-1"><div class="flex justify-between font-bold text-slate-800 gap-2"><span class="truncate">${escapeHtml(n.tecnico)}</span><span class="text-slate-400 font-normal shrink-0">${n.dataHora}</span></div><p class="text-slate-600 whitespace-pre-line">${escapeHtml(n.texto)}</p></div>`;
                 });
             } else {
                 notasHtml = `<p class="text-xs text-slate-400 italic">Nenhuma evolução registrada até o momento.</p>`;
             }
 
             container.innerHTML = `
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-3">
-                    <div><span class="text-xs text-slate-500 uppercase font-bold">Protocolo</span><h4 class="text-lg font-black text-marituba-800">${chamado.id}</h4></div>
-                    <span class="px-3 py-1 text-xs font-bold rounded-full border ${bClass}">${chamado.status}</span>
+                <div class="flex flex-wrap justify-between items-center gap-2 border-b pb-3">
+                    <div><span class="text-[10px] text-slate-500 uppercase font-bold block">Protocolo</span><h4 class="text-base sm:text-lg font-black text-marituba-800">${chamado.id}</h4></div>
+                    <span class="px-2.5 py-1 text-xs font-bold rounded-full border ${bClass}">${chamado.status}</span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                     <div><span class="text-slate-500 font-bold block">Solicitante:</span><span class="font-semibold">${escapeHtml(chamado.solicitante)}</span></div>
                     <div><span class="text-slate-500 font-bold block">Unidade:</span><span class="font-semibold">${escapeHtml(chamado.unidade)}</span></div>
-                    <div><span class="text-slate-500 font-bold block">Técnico Responsável:</span><span class="font-semibold text-marituba-700">${escapeHtml(chamado.tecnicoResponsavel || 'Não atribuído')}</span></div>
+                    <div><span class="text-slate-500 font-bold block">Técnico:</span><span class="font-semibold text-marituba-700">${escapeHtml(chamado.tecnicoResponsavel || 'Não atribuído')}</span></div>
                 </div>
-                <div><span class="text-xs text-slate-500 uppercase font-bold block mb-1">Descrição</span><p class="text-xs bg-white p-3 rounded-lg border text-slate-700">${escapeHtml(chamado.descricao)}</p></div>
-                <div><span class="text-xs text-slate-500 uppercase font-bold block mb-2">Histórico de Evolução</span><div class="space-y-2 max-h-48 overflow-y-auto">${notasHtml}</div></div>
+                <div><span class="text-[11px] text-slate-500 uppercase font-bold block mb-1">Descrição</span><p class="text-xs bg-white p-3 rounded-lg border text-slate-700 whitespace-pre-line">${escapeHtml(chamado.descricao)}</p></div>
+                <div><span class="text-[11px] text-slate-500 uppercase font-bold block mb-2">Histórico de Evolução</span><div class="space-y-2 max-h-48 overflow-y-auto">${notasHtml}</div></div>
             `;
         }
 
@@ -599,7 +721,7 @@
             filterStatus = status; 
             ['todos', 'Aberto', 'Em Andamento', 'Concluído'].forEach(s => {
                 const btn = document.getElementById(`filter-status-${s}`);
-                if(btn) btn.className = s === status ? "px-3 py-1.5 text-xs font-semibold rounded-lg bg-marituba-600 text-white" : "px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200";
+                if(btn) btn.className = s === status ? "px-3 py-1.5 text-xs font-semibold rounded-lg bg-marituba-600 text-white shrink-0" : "px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0";
             });
             renderChamados(); 
         }
@@ -618,43 +740,58 @@
 
         function escapeHtml(text) { return (text || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"); }
 
+        function getStatusBadgeClass(status) {
+            if(status === 'Em Andamento') return 'badge-andamento';
+            if(status === 'Concluído') return 'badge-concluido';
+            return 'badge-aberto';
+        }
+
         function renderChamados() {
             const tbody = document.getElementById('table-body-chamados');
+            const mobileCards = document.getElementById('cards-chamados-mobile');
             const searchVal = document.getElementById('input-search').value.toLowerCase();
             const dataIn = document.getElementById('filter-data-inicio').value;
             const dataFim = document.getElementById('filter-data-fim').value;
             tbody.innerHTML = '';
+            mobileCards.innerHTML = '';
 
             let filtered = chamados.filter(c => {
                 const ms = (filterStatus === 'todos') || (c.status === filterStatus);
+                const mc = (filterCategoria === 'todos') || (c.categoria === filterCategoria);
                 const mSearch = c.id.toLowerCase().includes(searchVal) || c.solicitante.toLowerCase().includes(searchVal) || c.categoria.toLowerCase().includes(searchVal) || c.unidade.toLowerCase().includes(searchVal) || (c.tecnicoResponsavel && c.tecnicoResponsavel.toLowerCase().includes(searchVal));
                 let mData = true;
                 if(dataIn && c.dataISO) mData = mData && (c.dataISO >= dataIn);
                 if(dataFim && c.dataISO) mData = mData && (c.dataISO <= dataFim);
-                return ms && mSearch && mData;
+                return ms && mc && mSearch && mData;
             });
 
             if(filtered.length === 0) { document.getElementById('empty-state').classList.remove('hidden'); return; }
             document.getElementById('empty-state').classList.add('hidden');
 
             filtered.forEach(c => {
-                const tr = document.createElement('tr');
-                tr.className = "border-b border-slate-100 hover:bg-slate-50/80";
-                
-                let bClass = "badge-aberto";
-                if(c.status === 'Em Andamento') bClass = "badge-andamento";
-                if(c.status === 'Concluído') bClass = "badge-concluido";
+                const bClass = getStatusBadgeClass(c.status);
+                const notasCount = c.notas ? c.notas.length : 0;
+                const tecnicoResp = c.tecnicoResponsavel || 'Não atribuído';
+                const isEvento = c.categoria === CATEGORIA_EVENTOS;
+                const catBadgeClass = isEvento
+                    ? "bg-indigo-100 text-indigo-900 border border-indigo-300 px-2 py-0.5 rounded text-xs font-bold"
+                    : "bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-xs font-semibold";
 
                 let wUrl = "#";
                 if (c.telefone) {
                     wUrl = `https://wa.me/${cleanPhoneForWhatsApp(c.telefone)}?text=${encodeURIComponent(`Olá ${c.solicitante}, tudo bem? Sou da Equipe de TI da SESAU referente ao chamado ${c.id} (${c.categoria} - ${c.unidade}). Podemos falar sobre sua solicitação?`)}`;
                 }
 
+                // Linha Desktop
+                const tr = document.createElement('tr');
+                tr.className = isEvento
+                    ? "border-b border-indigo-100 bg-indigo-50/30 hover:bg-indigo-50/70"
+                    : "border-b border-slate-100 hover:bg-slate-50/80";
                 tr.innerHTML = `
                     <td class="py-3.5 px-4 font-bold text-marituba-800">${c.id}<br><span class="text-xs text-slate-400 font-medium">${c.dataHora}</span></td>
                     <td class="py-3.5 px-4 font-semibold text-slate-800">${escapeHtml(c.solicitante)}<br><span class="text-xs text-slate-500 font-medium">${escapeHtml(c.unidade)}</span></td>
-                    <td class="py-3.5 px-4"><span class="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-semibold">${escapeHtml(c.categoria)}</span></td>
-                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-700"><span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full border border-blue-200">${escapeHtml(c.tecnicoResponsavel || 'Não atribuído')}</span></td>
+                    <td class="py-3.5 px-4"><span class="${catBadgeClass}">${escapeHtml(c.categoria)}</span></td>
+                    <td class="py-3.5 px-4 text-xs font-semibold text-slate-700"><span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-full border border-blue-200">${escapeHtml(tecnicoResp)}</span></td>
                     <td class="py-3.5 px-4 text-center">
                         <select onchange="updateStatusInFirebase('${c.docId}', this.value)" class="text-xs font-bold px-2.5 py-1 rounded-full border cursor-pointer shadow-sm ${bClass}">
                             <option value="Aberto" ${c.status === 'Aberto' ? 'selected' : ''}>Aberto</option>
@@ -663,14 +800,56 @@
                         </select>
                     </td>
                     <td class="py-3.5 px-4 text-center">
-                        <div class="flex items-center justify-center gap-2">
-                            <button onclick="openModal('${c.docId}')" title="Ver Detalhes e Notas de Evolução" class="px-3 py-1.5 bg-marituba-600 hover:bg-marituba-700 text-white rounded-lg text-xs font-bold flex gap-1.5 shadow-sm"><i class="fa-solid fa-list-check"></i>Evolução (${c.notas?c.notas.length:0})</button>
-                            <a href="${wUrl}" target="_blank" title="Abrir WhatsApp Web" class="p-1.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg shadow-sm"><i class="fa-brands fa-whatsapp text-base"></i></a>
-                            <button onclick="deleteChamadoInFirebase('${c.docId}','${c.id}')" title="Excluir Chamado" class="p-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg"><i class="fa-regular fa-trash-can"></i></button>
+                        <div class="flex items-center justify-center gap-1.5">
+                            <button onclick="openModal('${c.docId}')" title="Evolução" class="px-3 py-1.5 bg-marituba-600 hover:bg-marituba-700 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-sm"><i class="fa-solid fa-file-pen"></i><span>${notasCount}</span></button>
+                            <a href="${wUrl}" target="_blank" title="WhatsApp" class="w-8 h-8 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg shadow-sm flex items-center justify-center"><i class="fa-brands fa-whatsapp text-sm"></i></a>
+                            <button onclick="deleteChamadoInFirebase('${c.docId}','${c.id}')" title="Excluir" class="w-8 h-8 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg flex items-center justify-center"><i class="fa-regular fa-trash-can text-xs"></i></button>
                         </div>
                     </td>
                 `;
                 tbody.appendChild(tr);
+
+                // Card Mobile
+                const card = document.createElement('div');
+                card.className = isEvento
+                    ? "bg-white rounded-xl border-2 border-indigo-300 p-3.5 shadow-sm space-y-3"
+                    : "bg-white rounded-xl border border-slate-200/90 p-3.5 shadow-sm space-y-3";
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-sm font-extrabold text-marituba-800">${c.id}</span>
+                            <span class="block text-[11px] text-slate-400 font-medium">${c.dataHora}</span>
+                        </div>
+                        <select onchange="updateStatusInFirebase('${c.docId}', this.value)" class="text-[11px] font-bold px-2.5 py-1 rounded-full border cursor-pointer ${bClass}">
+                            <option value="Aberto" ${c.status === 'Aberto' ? 'selected' : ''}>Aberto</option>
+                            <option value="Em Andamento" ${c.status === 'Em Andamento' ? 'selected' : ''}>Em Andamento</option>
+                            <option value="Concluído" ${c.status === 'Concluído' ? 'selected' : ''}>Concluído</option>
+                        </select>
+                    </div>
+
+                    <div class="text-xs space-y-1">
+                        <p class="font-bold text-slate-800">${escapeHtml(c.solicitante)} <span class="font-medium text-slate-500">• ${escapeHtml(c.unidade)}</span></p>
+                        <p class="text-slate-600 line-clamp-2">${escapeHtml(c.descricao)}</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <span class="${catBadgeClass}">${escapeHtml(c.categoria)}</span>
+                        <span class="bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full border border-blue-200 font-semibold"><i class="fa-solid fa-user-gear mr-1"></i>${escapeHtml(tecnicoResp)}</span>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <button onclick="openModal('${c.docId}')" class="flex-1 py-2 px-3 bg-marituba-600 hover:bg-marituba-700 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-pen"></i><span>Evolução (${notasCount})</span>
+                        </button>
+                        <a href="${wUrl}" target="_blank" title="WhatsApp" class="w-9 h-9 bg-emerald-500 hover:bg-emerald-600 text-white rounded-lg shadow-sm flex items-center justify-center shrink-0">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                        </a>
+                        <button onclick="deleteChamadoInFirebase('${c.docId}','${c.id}')" title="Excluir" class="w-9 h-9 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg flex items-center justify-center shrink-0">
+                            <i class="fa-regular fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+                mobileCards.appendChild(card);
             });
         }
 
@@ -688,10 +867,7 @@
                 const idx = chamados.findIndex(c => c.docId === currentModalDocId);
                 if(idx !== -1) chamados[idx].tecnicoResponsavel = novoTecnico;
                 document.getElementById('modal-tecnico-atual').innerText = novoTecnico;
-                
-                // DEIXA AUTOMATICAMENTE SELECIONADO NO CAMPO DE EVOLUÇÃO
                 document.getElementById('nota-tecnico').value = novoTecnico;
-
                 alert("Técnico responsável atribuído com sucesso!");
                 renderChamados();
             } catch (err) {
@@ -716,7 +892,6 @@
             renderModalStatusBadge(c.status);
             atualizarSelectsTecnicos();
             
-            // JÁ PRÉ-SELECIONA NOS SELECTS CASO JÁ TENHA TÉCNICO ATRIBUÍDO
             if (c.tecnicoResponsavel && c.tecnicoResponsavel !== 'Não atribuído') {
                 document.getElementById('select-atribuir-tecnico').value = c.tecnicoResponsavel;
                 document.getElementById('nota-tecnico').value = c.tecnicoResponsavel;
@@ -735,7 +910,7 @@
         function renderModalStatusBadge(status) {
             const badge = document.getElementById('modal-status-badge');
             badge.innerText = status;
-            badge.className = "px-2 py-0.5 text-xs font-semibold rounded-full " + (status === 'Aberto' ? 'badge-aberto' : (status === 'Em Andamento' ? 'badge-andamento' : 'badge-concluido'));
+            badge.className = "px-2 py-0.5 text-[11px] font-semibold rounded-full " + getStatusBadgeClass(status);
         }
         
         function closeModal() { document.getElementById('modal-detalhes').classList.add('hidden'); currentModalDocId = null; }
@@ -751,7 +926,6 @@
                 `*ID:* ${chamado.id}\n` +
                 `*Solicitante:* ${chamado.solicitante}\n` +
                 `*Unidade:* ${chamado.unidade}\n` +
-                //`*Tecnico Resp:* ${chamado.tecnicoResponsavel || 'Nao atribuido'}\n`
                 `*Status:* ${nota.statusAposNota || chamado.status}\n\n` +
                 `*Evolucao:* ${nota.texto}\n` +
                 `*Tecnico:* ${nota.tecnico}\n` +
@@ -769,18 +943,18 @@
             
             notas.slice().reverse().forEach((n, idx) => {
                 const originalIndex = notas.length - 1 - idx;
-                let badge = n.statusAposNota ? `<span class="text-[10px] px-1.5 py-0.5 font-bold rounded-full ${n.statusAposNota==='Aberto'?'badge-aberto':n.statusAposNota==='Concluído'?'badge-concluido':'badge-andamento'}">${n.statusAposNota}</span>` : '';
+                let badge = n.statusAposNota ? `<span class="text-[10px] px-1.5 py-0.5 font-bold rounded-full ${getStatusBadgeClass(n.statusAposNota)}">${n.statusAposNota}</span>` : '';
                 const card = document.createElement('div');
                 card.className = "bg-white p-3 rounded-lg border text-xs space-y-1.5";
                 card.innerHTML = `
-                    <div class="flex justify-between font-bold text-slate-800">
+                    <div class="flex flex-wrap justify-between font-bold text-slate-800 gap-1">
                         <div><i class="fa-solid fa-user-gear text-marituba-600 mr-1"></i>${escapeHtml(n.tecnico)}</div>
-                        <div class="flex gap-2 items-center">${badge}<span class="text-slate-400 font-normal">${n.dataHora}</span></div>
+                        <div class="flex gap-1.5 items-center">${badge}<span class="text-slate-400 font-normal">${n.dataHora}</span></div>
                     </div>
-                    <p class="text-slate-600 pl-5 whitespace-pre-line">${escapeHtml(n.texto)}</p>
-                    <div class="flex justify-end pt-1 border-t border-slate-100 mt-2">
-                        <button onclick="sendEvolutionToWhatsApp('${c.docId}', ${originalIndex})" title="Enviar esta evolução no WhatsApp" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-[11px] flex items-center gap-1.5 transition-colors">
-                            <i class="fa-brands fa-whatsapp"></i><span>Enviar esta evolução</span>
+                    <p class="text-slate-600 whitespace-pre-line">${escapeHtml(n.texto)}</p>
+                    <div class="flex justify-end pt-1.5 border-t border-slate-100 mt-1.5">
+                        <button onclick="sendEvolutionToWhatsApp('${c.docId}', ${originalIndex})" title="Enviar esta evolução no WhatsApp" class="w-8 h-8 sm:w-auto sm:px-2.5 sm:py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg text-[11px] flex items-center justify-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-sm sm:text-xs"></i><span class="hidden sm:inline">Enviar evolução</span>
                         </button>
                     </div>
                 `;
@@ -813,7 +987,6 @@
                 renderNotasTimeline(chamados[idx]);
                 document.getElementById('form-nova-nota').reset();
                 
-                // Mantém o técnico selecionado mesmo após enviar a nota para facilitar caso haja nova nota
                 if (chamados[idx].tecnicoResponsavel) {
                     document.getElementById('nota-tecnico').value = chamados[idx].tecnicoResponsavel;
                 }
