@@ -228,14 +228,14 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span class="text-[11px] font-bold text-slate-500 uppercase flex items-center gap-1"><i class="fa-regular fa-calendar-days text-marituba-600"></i><span>Período:</span></span>
-                        <input type="date" id="filter-data-inicio" onchange="renderChamados()" class="flex-1 sm:flex-initial px-2 py-1.5 border rounded-lg text-xs font-medium">
+                        <input type="date" id="filter-data-inicio" onchange="onFiltroAlterado()" class="flex-1 sm:flex-initial px-2 py-1.5 border rounded-lg text-xs font-medium">
                         <span class="text-xs text-slate-400">até</span>
-                        <input type="date" id="filter-data-fim" onchange="renderChamados()" class="flex-1 sm:flex-initial px-2 py-1.5 border rounded-lg text-xs font-medium">
+                        <input type="date" id="filter-data-fim" onchange="onFiltroAlterado()" class="flex-1 sm:flex-initial px-2 py-1.5 border rounded-lg text-xs font-medium">
                         <button onclick="clearDateFilter()" class="px-2.5 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg">Limpar</button>
                     </div>
                 </div>
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 pt-2.5 border-t border-slate-100">
-                    <input type="text" id="input-search" oninput="renderChamados()" placeholder="Buscar por ID, nome, unidade ou técnico..." class="w-full sm:w-80 px-3 py-2 border rounded-lg text-xs sm:text-sm">
+                    <input type="text" id="input-search" oninput="onFiltroAlterado()" placeholder="Buscar por ID, nome, unidade ou técnico..." class="w-full sm:w-80 px-3 py-2 border rounded-lg text-xs sm:text-sm">
                     
                     <div class="flex items-center justify-end gap-2">
                         <button onclick="openModalTecnicos()" title="Gerenciar Técnicos" class="flex-1 sm:flex-initial px-3 py-2 border bg-white hover:bg-slate-50 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm">
@@ -267,6 +267,17 @@
                         </thead>
                         <tbody id="table-body-chamados" class="divide-y divide-slate-200 text-sm"></tbody>
                     </table>
+                </div>
+            </div>
+
+            <!-- Rodapé de Paginação / Botão Ver Mais -->
+            <div id="ver-mais-container" class="hidden bg-white rounded-xl border border-slate-200/80 p-3.5 sm:px-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p id="contador-exibicao" class="text-xs text-slate-500 font-medium"></p>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-center">
+                    <button type="button" id="btn-ver-mais" onclick="carregarMaisChamados()" class="w-full sm:w-auto px-5 py-2.5 bg-marituba-700 hover:bg-marituba-800 text-white font-bold rounded-xl text-xs shadow transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-angles-down"></i>
+                        <span id="btn-ver-mais-label">Ver mais chamados</span>
+                    </button>
                 </div>
             </div>
 
@@ -406,10 +417,12 @@
     <!-- LÓGICA E JS -->
     <script>
         const CATEGORIA_EVENTOS = 'Apoio a Eventos / Logística';
+        const LOTE_CHAMADOS = 15;
         let chamados = [];
         let tecnicosList = [];
         let filterStatus = 'todos';
         let filterCategoria = 'todos';
+        let limiteChamados = LOTE_CHAMADOS;
         let currentUser = null;
         let activeTab = 'gestor';
         let currentModalDocId = null;
@@ -514,8 +527,19 @@
             }
         }
 
+        function onFiltroAlterado() {
+            limiteChamados = LOTE_CHAMADOS;
+            renderChamados();
+        }
+
+        function carregarMaisChamados() {
+            limiteChamados += LOTE_CHAMADOS;
+            renderChamados();
+        }
+
         function toggleFiltroEventos() {
             filterCategoria = filterCategoria === CATEGORIA_EVENTOS ? 'todos' : CATEGORIA_EVENTOS;
+            limiteChamados = LOTE_CHAMADOS;
             updateEventosCard();
             renderChamados();
         }
@@ -719,13 +743,14 @@
 
         function setFilterStatus(status) { 
             filterStatus = status; 
+            limiteChamados = LOTE_CHAMADOS;
             ['todos', 'Aberto', 'Em Andamento', 'Concluído'].forEach(s => {
                 const btn = document.getElementById(`filter-status-${s}`);
                 if(btn) btn.className = s === status ? "px-3 py-1.5 text-xs font-semibold rounded-lg bg-marituba-600 text-white shrink-0" : "px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0";
             });
             renderChamados(); 
         }
-        function clearDateFilter() { document.getElementById('filter-data-inicio').value = ''; document.getElementById('filter-data-fim').value = ''; renderChamados(); }
+        function clearDateFilter() { document.getElementById('filter-data-inicio').value = ''; document.getElementById('filter-data-fim').value = ''; limiteChamados = LOTE_CHAMADOS; renderChamados(); }
 
         function updateStats() {
             document.getElementById('stat-total').innerText = chamados.length;
@@ -749,6 +774,10 @@
         function renderChamados() {
             const tbody = document.getElementById('table-body-chamados');
             const mobileCards = document.getElementById('cards-chamados-mobile');
+            const verMaisContainer = document.getElementById('ver-mais-container');
+            const contadorEl = document.getElementById('contador-exibicao');
+            const btnVerMais = document.getElementById('btn-ver-mais');
+            const btnVerMaisLabel = document.getElementById('btn-ver-mais-label');
             const searchVal = document.getElementById('input-search').value.toLowerCase();
             const dataIn = document.getElementById('filter-data-inicio').value;
             const dataFim = document.getElementById('filter-data-fim').value;
@@ -765,10 +794,35 @@
                 return ms && mc && mSearch && mData;
             });
 
-            if(filtered.length === 0) { document.getElementById('empty-state').classList.remove('hidden'); return; }
+            if(filtered.length === 0) {
+                document.getElementById('empty-state').classList.remove('hidden');
+                if (verMaisContainer) verMaisContainer.classList.add('hidden');
+                return;
+            }
             document.getElementById('empty-state').classList.add('hidden');
 
-            filtered.forEach(c => {
+            const visiveis = filtered.slice(0, limiteChamados);
+            const restantes = filtered.length - visiveis.length;
+
+            if (verMaisContainer) {
+                verMaisContainer.classList.remove('hidden');
+                if (contadorEl) {
+                    contadorEl.innerText = `Exibindo ${visiveis.length} de ${filtered.length} chamado(s) filtrado(s).`;
+                }
+                if (btnVerMais) {
+                    if (restantes > 0) {
+                        btnVerMais.classList.remove('hidden');
+                        const proximoLote = Math.min(LOTE_CHAMADOS, restantes);
+                        if (btnVerMaisLabel) {
+                            btnVerMaisLabel.innerText = `Ver mais (+${proximoLote} de ${restantes} restantes)`;
+                        }
+                    } else {
+                        btnVerMais.classList.add('hidden');
+                    }
+                }
+            }
+
+            visiveis.forEach(c => {
                 const bClass = getStatusBadgeClass(c.status);
                 const notasCount = c.notas ? c.notas.length : 0;
                 const tecnicoResp = c.tecnicoResponsavel || 'Não atribuído';
